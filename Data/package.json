@@ -1,0 +1,17 @@
+{
+  "name": "richnou-immo-data",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Récupération et import des informations locales du département 92",
+  "scripts": {
+    "fetch:education": "node scripts/fetch-education.js",
+    "fetch:mairies": "node scripts/fetch-mairies.js",
+    "fetch:gares": "node scripts/fetch-gares.js",
+    "clean": "node scripts/clean-data.js",
+    "import": "node scripts/import-mongodb.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mongodb": "^7.0.0"
+  }
+}
