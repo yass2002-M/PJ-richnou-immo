@@ -1,0 +1,72 @@
+services:
+  mongodb-agence:
+    image: mongo:7
+    container_name: richnou-mongodb-agence
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - agence_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  mongodb-reseau:
+    image: mongo:7
+    container_name: richnou-mongodb-reseau
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    volumes:
+      - reseau_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  agence-api:
+    profiles: ["apps"]
+    build:
+      context: .
+      dockerfile: Agence/Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: "3000"
+      MONGODB_URI: mongodb://mongodb-agence:27017/richnou_agence
+      JWT_SECRET: ${JWT_SECRET:-}
+      GRPC_RESEAU_ADDRESS: reseau-server:50051
+      GRPC_PROTO_PATH: /app/proto/information.proto
+    init: true
+    ports:
+      - "3000:3000"
+    depends_on:
+      mongodb-agence:
+        condition: service_healthy
+      reseau-server:
+        condition: service_started
+
+  reseau-server:
+    profiles: ["apps"]
+    build:
+      context: .
+      dockerfile: Réseau/Dockerfile
+    restart: unless-stopped
+    init: true
+    environment:
+      PORT: "3001"
+      MONGODB_URI: mongodb://mongodb-reseau:27017/richnou_reseau
+    ports:
+      - "3001:3001"
+      - "50051:50051"
+    depends_on:
+      mongodb-reseau:
+        condition: service_healthy
+
+volumes:
+  agence_data:
+  reseau_data:
