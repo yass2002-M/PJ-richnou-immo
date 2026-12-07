@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package information;
+
+service InformationService {
+  rpc GetByCodePostal(CodePostalRequest) returns (InformationList);
+}
+
+message CodePostalRequest {
+  string codePostal = 1;
+}
+
+message Information {
+  string id = 1;
+  string titre = 2;
+  string categorie = 3;
+  string rue = 4;
+  string codePostal = 5;
+  string ville = 6;
+  string departement = 7;
+  double lon = 8;
+  double lat = 9;
+}
+
+message InformationList {
+  repeated Information informations = 1;
+}
