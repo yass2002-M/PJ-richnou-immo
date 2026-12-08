@@ -1,0 +1,16 @@
+[
+  {
+    "titre": "Appartement exemple pour import admin",
+    "description": "Annonce de démonstration à importer depuis un fichier JSON.",
+    "prix": 285000,
+    "surface": 62,
+    "nombrePieces": 3,
+    "type": "vente",
+    "adresse": {
+      "rue": "10 rue de la Démonstration",
+      "codePostal": "92000",
+      "ville": "Nanterre",
+      "departement": "Hauts-de-Seine"
+    }
+  }
+]

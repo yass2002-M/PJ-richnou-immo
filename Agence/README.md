@@ -30,3 +30,23 @@ Connectez-vous avec `POST /api/auth/login` pour obtenir un jeton Bearer. Utilise
 - `POST /api/annonces` : créer une annonce.
 - `PUT /api/annonces/:id` : modifier une annonce.
 - `DELETE /api/annonces/:id` : supprimer une annonce.
+
+## Client en ligne de commande
+
+Après avoir démarré l'API, lancez le client interactif :
+
+```bash
+npm run client
+```
+
+Le client utilise `AGENCE_API_URL` si cette variable est définie, ou `http://127.0.0.1:3000` par défaut. Il demande les identifiants du compte créé avec `npm run create-user`.
+
+## Annonces de démonstration
+
+Après avoir démarré MongoDB, créez les annonces fictives du département 92 :
+
+```bash
+npm run seed
+```
+
+Un exemple JSON pour l'import est disponible dans `examples/annonces-import.json`.

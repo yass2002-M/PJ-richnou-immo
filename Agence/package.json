@@ -6,7 +6,9 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
-    "create-user": "node src/scripts/createUser.js"
+    "create-user": "node src/scripts/createUser.js",
+    "client": "node src/client/cli.js",
+    "seed": "node src/scripts/seedAnnonces.js"
   },
   "keywords": [],
   "author": "",
