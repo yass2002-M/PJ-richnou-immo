@@ -1,22 +1,32 @@
 # API Agence
 
-API REST de gestion des annonces immobilières avec Express et MongoDB.
+API REST de gestion des annonces immobilières avec authentification JWT. Le détail d'une annonce peut également récupérer des informations du Réseau via gRPC.
 
 ## Démarrage
 
-Depuis ce dossier, copiez `.env.example` vers `.env`, puis installez les dépendances et lancez le serveur :
+Copiez `.env.example` vers `.env`, définissez `JWT_SECRET` avec une valeur aléatoire d'au moins 32 octets, puis installez les dépendances et lancez l'API :
 
 ```bash
 npm install
 npm run dev
 ```
 
-L'API écoute par défaut sur `http://localhost:3000`. Les routes des annonces sont disponibles sous `/api/annonces`.
+MongoDB doit être accessible via `MONGODB_URI`. Le serveur gRPC du Réseau doit être lancé pour enrichir les annonces avec les informations locales.
 
-## Routes
+## Authentification
 
-- `GET /api/annonces` : rechercher et parcourir les annonces. Filtres disponibles : `ville`, `prixMin`, `prixMax`, `surfaceMin`, `surfaceMax`, `page` et `limit`.
-- `GET /api/annonces/:id` : consulter une annonce.
+Créez un utilisateur en renseignant `NEW_USER_NAME`, `NEW_USER_EMAIL`, `NEW_USER_PASSWORD` et `NEW_USER_ROLE` dans `.env`, puis lancez :
+
+```bash
+npm run create-user
+```
+
+Connectez-vous avec `POST /api/auth/login` pour obtenir un jeton Bearer. Utilisez ensuite ce jeton dans l'en-tête `Authorization` pour accéder aux routes `/api/annonces` et à `GET /api/auth/me`.
+
+## Routes annonces
+
+- `GET /api/annonces` : rechercher et parcourir les annonces avec les filtres `ville`, `prixMin`, `prixMax`, `surfaceMin`, `surfaceMax`, `page` et `limit`.
+- `GET /api/annonces/:id` : consulter une annonce et les informations associées du Réseau via gRPC.
 - `POST /api/annonces` : créer une annonce.
 - `PUT /api/annonces/:id` : modifier une annonce.
 - `DELETE /api/annonces/:id` : supprimer une annonce.

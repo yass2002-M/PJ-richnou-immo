@@ -2,6 +2,12 @@ const mongoose = require("mongoose");
 
 const annonceSchema = new mongoose.Schema(
   {
+    proprietaire: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+      index: true,
+    },
     reference: {
       type: String,
       trim: true,
